@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fortune Ramafemo</title>
+<meta name="claude:search" content="Personal portfolio website of Fortune Ramafemo, a BSc Physical Science and Computer Science student. Shows projects, experience, education, skills and contact details on a single clean page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single column of sections, label rail on the left on wide screens */
+:root{--bg:#f4f6fc;--card:#ffffff;--fg:#0b1b3a;--muted:#4a5672;--line:#d6ddee;--accent:#1d52c4;--on:#ffffff;--gold:#a9770b;--teal:#0f766e;--violet:#6d45c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081228;--card:#101e3d;--fg:#eef2fb;--muted:#b0bcd8;--line:#253761;--accent:#8fb4ff;--on:#081228;--gold:#e6bb55;--teal:#5fd4c6;--violet:#bda4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081228;--card:#101e3d;--fg:#eef2fb;--muted:#b0bcd8;--line:#253761;--accent:#8fb4ff;--on:#081228;--gold:#e6bb55;--teal:#5fd4c6;--violet:#bda4ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,8vw,4rem);letter-spacing:-.02em}
+h2{font-size:1.25rem}
+h3{font-size:1.15rem}
+p{margin:0;max-width:65ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;padding-block:20px;border-bottom:1px solid var(--line);font-weight:500}
+nav a{color:var(--fg);text-decoration:none}
+nav a:hover{color:var(--accent)}
+header{padding-block:64px 56px;display:grid;gap:18px}
+.lead{font-size:1.15rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on)}
+section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 32px;padding-block:44px;border-top:1px solid var(--line)}
+.stack{display:grid;gap:18px;min-width:0}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:10px}
+.meta{color:var(--muted);font-size:.92rem}
+.eq{overflow-x:auto;white-space:nowrap;font-family:Cambria,"Times New Roman",serif;font-size:1.15rem;padding:10px 0;border-block:1px solid var(--line)}
+ul{margin:0;padding-left:18px}
+ul.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:4px;padding:1px 10px;font-size:.85rem}
+dl{margin:0;display:grid;gap:14px}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.row span{overflow-wrap:anywhere;user-select:all}
+button{font:inherit;font-size:.85rem;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer}
+footer{padding-block:28px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:640px){section{grid-template-columns:minmax(0,1fr)}header{padding-block:44px 40px}}
+/* hero band: fixed navy in both themes, Monarch gold highlights */
+.band{background:linear-gradient(120deg,#0b1b3a,#173a7a,#0f4c5c,#0b1b3a);background-size:300% 300%;animation:drift 16s ease infinite;color:#f4f1e8;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band nav{border-color:#ffffff33}
+.band nav a{color:#f4f1e8}
+.band nav a:hover{color:#f0c663}
+.band a:focus-visible{outline-color:#f0c663}
+.band header{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px}
+.intro{display:grid;gap:18px}
+.band .lead{color:#cdd7ee}
+.band h1 span{color:#f0c663}
+.band .btn{border-color:#f0c663;color:#f4f1e8}
+.band .btn.primary{background:#f0c663;color:#0b1b3a}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+.fly{width:190px;height:152px;animation:float 5s ease-in-out infinite}
+.wl,.wr{transform-origin:100px 90px;animation:flap 2.4s ease-in-out infinite}
+.intro>*{animation:rise .7s both}
+.intro>:nth-child(2){animation-delay:.12s}
+.intro>:nth-child(3){animation-delay:.24s}
+h2::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--gold);margin-top:8px}
+section:first-of-type{border-top:0}
+article{--tone:var(--accent);border-top:3px solid var(--tone);transition:transform .25s,box-shadow .25s}
+article:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0b1b3a26}
+article h3{color:var(--tone)}
+.gold{--tone:var(--gold)}.teal{--tone:var(--teal)}.violet{--tone:var(--violet)}
+.tags li{border-color:var(--tone,var(--line));transition:background .2s,color .2s}
+.tags li:hover{background:var(--tone);color:var(--on)}
+.site{background:#0b1b3a;color:#f4f1e8;border-radius:8px;overflow:hidden;border:1px solid #2a4378}
+.bar{display:flex;gap:6px;padding:9px 12px;background:#142a55}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d4a63a}
+.screen{padding:18px 18px 22px;display:grid;gap:10px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.2em;font-size:.85rem}
+.shout{font:700 clamp(1.15rem,3.5vw,1.6rem)/1.2 "Space Grotesk",system-ui,sans-serif}
+.cta{justify-self:start;background:#d4a63a;color:#0b1b3a;border-radius:6px;padding:5px 14px;font-size:.82rem;font-weight:700;animation:pulse 2.8s ease-out infinite}
+.in{animation:rise .7s ease-out both}
+@keyframes rise{from{opacity:.15;transform:translateY(28px)}}
+@keyframes drift{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes flap{50%{transform:scaleX(.72)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d4a63a99}70%,100%{box-shadow:0 0 0 10px #d4a63a00}}
+@media (max-width:640px){.band header{grid-template-columns:minmax(0,1fr)}.fly{width:110px;height:88px;order:-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn.live{justify-self:start;padding:6px 14px;font-size:.9rem;color:var(--tone);border-color:var(--tone)}
+</style>
+
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<header>
+<div class="intro">
+<h1>Fortune <span>Ramafemo</span></h1>
+<p class="lead">BSc Physical Science and Computer Science student at the University of the Western Cape. I build software and like problems that need careful reasoning.</p>
+<div class="actions"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<svg class="fly" viewBox="0 0 200 160" fill="none" stroke="#D4A63A" stroke-width="9" stroke-linejoin="round" aria-hidden="true"><g class=wl><path d="M100 72 C80 20 20 10 18 50 C16 85 60 95 100 82 Z"/><path d="M100 84 C70 90 40 100 48 128 C56 150 90 140 100 100 Z"/></g><g class=wr><path d="M100 72 C120 20 180 10 182 50 C184 85 140 95 100 82 Z"/><path d="M100 84 C130 90 160 100 152 128 C144 150 110 140 100 100 Z"/></g><path d="M100 56 V138" stroke-linecap="round"/></svg>
+</header>
+</div></div>
+<main class="wrap">
+
+<section id="about"><h2>About</h2><div class="stack">
+<p>I am a full-stack developer and third-year student based in Cape Town. My degree gives me a strong quantitative background alongside hands-on programming and object-oriented design.</p>
+<p>I enjoy taking an idea through its whole path: working out what users need, organising the information, designing the interface and building it.</p>
+</div></section>
+
+<section id="projects"><h2>Projects</h2><div class="stack">
+<article class="gold">
+<h3>Monarch Tech Industries website</h3>
+<p class="meta">Company website · Founder and designer · Design complete, build in progress</p>
+<div class="site" role="img" aria-label="Preview of the Monarch website design: navy and gold, with a butterfly logo">
+<div class="bar"><i></i><i></i><i></i></div>
+<div class="screen"><div class="brand"><svg width="34" height="27" viewBox="0 0 200 160" fill="none" stroke="#D4A63A" stroke-width="9" stroke-linejoin="round" aria-hidden="true"><g><path d="M100 72 C80 20 20 10 18 50 C16 85 60 95 100 82 Z"/><path d="M100 84 C70 90 40 100 48 128 C56 150 90 140 100 100 Z"/></g><g><path d="M100 72 C120 20 180 10 182 50 C184 85 140 95 100 82 Z"/><path d="M100 84 C130 90 160 100 152 128 C144 150 110 140 100 100 Z"/></g><path d="M100 56 V138" stroke-linecap="round"/></svg>MONARCH</div>
+<div class="shout">Find the right study partner for every module.</div>
+<span class="cta">Join the waitlist</span></div></div>
+<p>I planned the site architecture and designed the Home and Study Match pages around one path: learn what Monarch does, see the product and join the waitlist.</p>
+<ul class="tags"><li>UI design</li><li>Site architecture</li><li>User flows</li><li>Branding</li><li>Next.js and React (planned)</li><li>Supabase (planned)</li></ul>
+</article>
+<article>
+<h3>Codebase Autopsy</h3>
+<p class="meta">Web app · Python · IBM Bob 2.0 Hackathon</p>
+<p>Audits a Python repository for architectural drift, where the code no longer matches what its documentation claims.</p>
+<ul>
+<li>Parses the code with Python's <code>ast</code> module and builds an import-dependency graph.</li>
+<li>Flags import cycles and heavily depended-on hub modules.</li>
+<li>Uses a language model to compare each module's docstring with its behaviour, then ranks modules by a drift score from 0 to 10, with evidence.</li>
+</ul>
+<ul class="tags"><li>Python</li><li>Static analysis</li><li>Dependency graphs</li><li>LLM integration</li><li>Command-line tools</li><li>Web deployment (Render)</li></ul>
+<a class="btn live" href="https://codebase-autopsy-final.onrender.com" target="_blank" rel="noopener">Open Codebase Autopsy</a>
+<p class="meta">Free hosting, so the first visit can take up to a minute to load.</p>
+</article>
+<article class="gold">
+<h3>Study-matching platform</h3>
+<p class="meta">Monarch Tech Industries · Founder and developer · In development, not yet deployed</p>
+<p>A platform that matches UWC students with study partners, starting with physics and computer science classmates. I am responsible for the idea, requirements, design, build and launch planning, including a premium plan.</p>
+<ul class="tags"><li>Requirements gathering</li><li>Product design</li><li>Business planning</li></ul>
+</article>
+<article class="teal">
+<h3>StayDesk</h3>
+<p class="meta">Accommodation management platform</p>
+<p>For landlords who house private students, to manage inventory and the running of their accommodation. I scoped the product and built a landlord dashboard interface, with Supabase (Postgres) chosen for the database.</p>
+<ul class="tags"><li>Dashboard design</li><li>Product scoping</li><li>Supabase</li><li>Postgres</li><li>Web deployment (Vercel)</li></ul>
+<a class="btn live" href="https://staydesk-eta.vercel.app" target="_blank" rel="noopener">Open StayDesk</a>
+</article>
+<article class="violet">
+<h3>The Expanding Universe</h3>
+<p class="meta">Third-year cosmology research project · UWC · Supervised by Prof. Roy Maartens</p>
+<p>A study of the Friedmann equations, cosmic history and cosmological distances, delivered as a Jupyter notebook that reproduces the figures in a formal report.</p>
+<div class="eq" aria-label="First Friedmann equation"><i>H</i><sup>2</sup> = (<i>ȧ</i>/<i>a</i>)<sup>2</sup> = 8π<i>Gρ</i>/3 − <i>kc</i><sup>2</sup>/<i>a</i><sup>2</sup> + Λ<i>c</i><sup>2</sup>/3</div>
+<ul class="tags"><li>Python</li><li>Jupyter</li><li>Scientific computing</li><li>Data visualisation</li><li>Technical report writing</li><li>Cosmology</li></ul>
+</article>
+<article>
+<h3>XLift</h3>
+<p class="meta">Group e-hailing service · Full app awaiting deployment</p>
+<p>E-hailing for larger cars, for groups of up to 8 people. The preview site covers ride booking, vehicle options, driver sign-up and contact.</p>
+<ul class="tags"><li>Landing page</li><li>Booking flow design</li><li>Web deployment (Netlify)</li></ul>
+<a class="btn live" href="https://xlift.netlify.app" target="_blank" rel="noopener">Preview XLift</a>
+</article>
+<article class="teal">
+<h3>Fortune's Calculator</h3>
+<p class="meta">Web app · Built for fun</p>
+<p>A scientific calculator built with HTML, CSS and JavaScript, with trigonometry, logarithms, square roots, brackets and the constants π and e.</p>
+<ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web deployment (Netlify)</li></ul>
+<a class="btn live" href="https://fortunescalculator.netlify.app" target="_blank" rel="noopener">Open the calculator</a>
+</article>
+</div></section>
+
+<section id="experience"><h2>Experience and education</h2><div class="stack">
+<article><h3>Tutor</h3>
+<ul><li>Explained physics, mathematics and programming to students one-on-one and in small groups.</li><li>Learnt to break complex ideas into clear steps and to adapt to different learning paces.</li></ul></article>
+<article><h3>BSc Physical Science and Computer Science</h3>
+<p class="meta">University of the Western Cape · Third year · Computer Science average 75%</p>
+<p>Modules include Java and object-oriented programming, data structures, mathematics, software engineering, machine learning and databases.</p></article>
+<article><h3>National Senior Certificate (Matric)</h3><p class="meta">Completed 2020</p></article>
+</div></section>
+
+<section id="skills"><h2>Skills</h2><div class="stack"><dl>
+<div><dt>Programming</dt><dd>Java, Python, C++, JavaScript, SQL, HTML and CSS</dd></div>
+<div><dt>Web and data</dt><dd>Web deployment (Vercel, Render, Netlify), Supabase and Postgres, LLM integration, static code analysis</dd></div>
+<div><dt>Design and product</dt><dd>UI design, site architecture, user flows, requirements gathering, product scoping, business planning</dd></div>
+<div><dt>Science and research</dt><dd>Scientific computing, data visualisation, technical report writing, numerical methods</dd></div>
+<div><dt>Tools</dt><dd>Git, Visual Studio Code, Jupyter notebooks</dd></div>
+<div><dt>Working with people</dt><dd>Teamwork, clear written and spoken communication, self-management, problem solving</dd></div>
+<div><dt>Languages</dt><dd>English, Sepedi, Zulu</dd></div>
+</dl></div></section>
+
+<section id="contact"><h2>Contact</h2><div class="stack">
+<p>Get in touch about internships, junior development work or collaboration. References are available on request.</p>
+<div class="row"><strong>Email</strong><span id="email">Fortuneramafemo2.0@gmail.com</span><button type="button" data-copy="email">Copy</button></div>
+<div class="row"><strong>Phone</strong><span id="phone">063 147 4906</span><button type="button" data-copy="phone">Copy</button></div>
+<div class="row"><strong>Location</strong>Cape Town, South Africa</div>
+</div></section>
+
+<footer>© 2026 Fortune Ramafemo</footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const el=document.getElementById(b.dataset.copy);
+  const select=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'};
+  try{navigator.clipboard.writeText(el.textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},select)}catch(e){select()}
+}));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.addEventListener('animationend',()=>e.target.classList.remove('in'),{once:true})}}),{threshold:.08});
+  document.querySelectorAll('section h2,section .stack>*').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight)io.observe(el)});
+}
+</script>
+</body>
+</html>
